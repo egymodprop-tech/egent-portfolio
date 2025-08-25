@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>egent | بورتفوليو تفاعلي</title>
+  <style>
+    :root {
+      --bg-1: #0b1020;
+      --bg-2: #101b3a;
+      --accent-1: #4fd1ff;
+      --accent-2: #a78bfa;
+      --text: #eef3ff;
+      --muted: #a7b0cc;
+      --tile-bg: rgba(255,255,255,0.06);
+      --tile-stroke: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", "Cairo", Arial, sans-serif;
+      color:var(--text);
+      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    }
+    header{max-width:1200px;margin:40px auto;padding:0 20px;text-align:center}
+    h1{margin:0;font-size:clamp(22px,4vw,30px)}
+    .grid{max-width:1200px;margin:20px auto;padding:0 20px;
+      display:grid;grid-template-columns:repeat(2, 1fr);gap:18px}
+    .tile{
+      position:relative;overflow:hidden;border-radius:18px;
+      background:var(--tile-bg);border:1px solid var(--tile-stroke);
+      box-shadow:var(--shadow);aspect-ratio:1/1; /* مربعة */
+    }
+    .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slideShow 6s infinite}
+    .overlay{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)}
+    .title{margin:0;font-size:16px;font-weight:bold}
+    .wide{
+      grid-column:1/-1;
+      aspect-ratio:16/5; /* صورة عريضة */
+    }
+
+    @keyframes slideShow {
+      0%{opacity:1}
+      30%{opacity:1}
+      33%{opacity:0}
+      63%{opacity:0}
+      66%{opacity:1}
+      100%{opacity:1}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>egent — معرض أعمال تفاعلي</h1>
+  </header>
+
+  <main class="grid">
+    <!-- الصف الأول -->
+    <div class="tile">
+      <img src="https://picsum.photos/seed/pic1/400" alt=""/>
+      <div class="overlay"><p class="title">ملف 1</p></div>
+    </div>
+    <div class="tile">
+      <img src="https://picsum.photos/seed/pic2/400" alt=""/>
+      <div class="overlay"><p class="title">ملف 2</p></div>
+    </div>
+
+    <!-- الصف الثاني -->
+    <div class="tile">
+      <img src="https://picsum.photos/seed/pic3/400" alt=""/>
+      <div class="overlay"><p class="title">ملف 3</p></div>
+    </div>
+    <div class="tile">
+      <img src="https://picsum.photos/seed/pic4/400" alt=""/>
+      <div class="overlay"><p class="title">ملف 4</p></div>
+    </div>
+
+    <!-- الصف الثالث: صورة عريضة -->
+    <div class="tile wide">
+      <img src="https://picsum.photos/seed/wide1/800/250" alt=""/>
+      <div class="overlay"><p class="title">ملف عريض أسفلهم</p></div>
+    </div>
+  </main>
+</body>
+</html>
